@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -7,270 +6,182 @@
 <title>Animora Studio</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#0b0b13;
- color:#f4f2ff;
-}
-header{
- padding:20px;
- background:#171525;
- border-bottom:1px solid #302b46;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#0b0d13;color:#f4f2ff}
+header{padding:20px;background:#171925;border-bottom:1px solid #302b46}
 header h1{margin:0;color:#a78bfa}
-header p{color:#aaa;margin-bottom:0}
+header p{color:#aaa}
 .layout{display:flex;min-height:100vh}
-aside{
- width:220px;
- padding:18px;
- background:#12111c;
- border-right:1px solid #302b46;
-}
-nav button{
- display:block;
- width:100%;
- text-align:left;
- margin:7px 0;
- padding:13px;
- background:transparent;
- border:0;
- border-radius:9px;
- color:#ccc;
- cursor:pointer;
-}
-nav button.active,nav button:hover{
- background:#33265a;color:white;
-}
+aside{width:220px;padding:18px;background:#12141e;border-right:1px solid #302b46}
+nav button{display:block;width:100%;text-align:left;margin:7px 0;padding:13px;background:transparent;border:0;border-radius:9px;color:#ccc;cursor:pointer}
+nav button.active,nav button:hover{background:#33265a;color:white}
 main{flex:1;padding:22px;min-width:0}
 .page{display:none}
 .page.active{display:block}
 h2{margin-top:0}
-.card{
- background:#191726;
- border:1px solid #302b46;
- padding:17px;
- border-radius:13px;
- margin-bottom:15px;
-}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
- gap:13px;
-}
-.stat{font-size:25px;color:#c4b5fd;font-weight:bold}
-input,textarea,select{
- width:100%;
- padding:12px;
- margin:8px 0 13px;
- background:#100f19;
- color:white;
- border:1px solid #403858;
- border-radius:8px;
-}
-textarea{min-height:110px;resize:vertical}
+.card{background:#191726;border:1px solid #302b46;padding:17px;border-radius:13px;margin-bottom:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px}
+.stat{font-size:28px;color:#a78bfa;font-weight:bold}
+input,textarea,select{width:100%;padding:12px;margin:8px 0 13px;background:#10121b;color:white;border:1px solid #403858;border-radius:8px}
+textarea{min-height:100px;resize:vertical}
 label{color:#c8c3d9;font-size:14px}
-.action{
- padding:11px 16px;
- border:0;
- border-radius:8px;
- background:#8b5cf6;
- color:white;
- cursor:pointer;
- margin:4px;
-}
-.action:hover{background:#7043d5}
-.delete{background:#a33b54}
-.item{
- padding:13px;
- border-bottom:1px solid #302b46;
-}
-.muted{color:#aaa;font-size:13px}
-@media(max-width:650px){
- .layout{display:block}
- aside{width:100%;border-right:0;border-bottom:1px solid #302b46}
- nav{display:flex;overflow-x:auto;gap:5px}
- nav button{min-width:110px;text-align:center;font-size:12px}
- main{padding:15px}
+.action{padding:11px 16px;border:0;border-radius:8px;background:#8055d9;color:white;cursor:pointer}
+.delete{background:#823b4b;margin-left:5px}
+.item{background:#222032;border:1px solid #38304d;padding:15px;border-radius:10px;margin:10px 0}
+.item p{color:#bbb;white-space:pre-wrap}
+.empty{color:#aaa;text-align:center;padding:25px}
+footer{color:#888;text-align:center;padding:20px}
+@media(max-width:700px){
+.layout{display:block}
+aside{width:100%;padding:8px;border-right:0;border-bottom:1px solid #302b46}
+nav{display:flex;overflow-x:auto;gap:5px}
+nav button{white-space:nowrap;width:auto;margin:0;padding:12px}
+main{padding:16px}
 }
 </style>
 </head>
 <body>
-
 <header>
- <h1>✦ Animora Studio</h1>
- <p>Your creative animation workspace</p>
+<h1>✦ Animora Studio</h1>
+<p>Your creative animation workspace</p>
 </header>
-
 <div class="layout">
 <aside>
- <nav>
-  <button class="active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
-  <button onclick="showPage('scripts',this)">📝 Scripts</button>
-  <button onclick="showPage('characters',this)">👤 Characters</button>
-  <button onclick="showPage('episodes',this)">🎬 Episodes</button>
-  <button onclick="showPage('notes',this)">📚 Story Notes</button>
-  <button onclick="showPage('ideas',this)">💡 Ideas</button>
- </nav>
+<nav>
+<button class="active" onclick="showPage('dashboard',this)">⌂ Dashboard</button>
+<button onclick="showPage('characters',this)">♙ Characters</button>
+<button onclick="showPage('scripts',this)">▤ Scripts</button>
+<button onclick="showPage('episodes',this)">▣ Episodes</button>
+<button onclick="showPage('ideas',this)">✧ Ideas</button>
+</nav>
 </aside>
-
 <main>
 <section id="dashboard" class="page active">
- <h2>Welcome to Animora Studio ✨</h2>
- <p class="muted">Tempat mengatur semua proyek animasimu.</p>
- <div class="grid">
-  <div class="card">📝 Scripts<div class="stat" id="scriptCount">0</div></div>
-  <div class="card">👤 Characters<div class="stat" id="characterCount">0</div></div>
-  <div class="card">🎬 Episodes<div class="stat" id="episodeCount">0</div></div>
-  <div class="card">💡 Ideas<div class="stat" id="ideaCount">0</div></div>
- </div>
- <div class="card">
-  <h3>About Animora</h3>
-  <p>Organize your characters, stories, scripts, and animation projects in one place.</p>
-  <p class="muted">Your imagination starts here.</p>
- </div>
-</section>
-
-<section id="scripts" class="page">
- <h2>📝 Script Manager</h2>
- <div class="card">
-  <label>Judul naskah</label>
-  <input id="scriptTitle" placeholder="Masukkan judul...">
-  <label>Isi naskah</label>
-  <textarea id="scriptBody" placeholder="Tulis naskah animasimu..."></textarea>
-  <button class="action" onclick="addItem('scripts','scriptTitle','scriptBody')">+ Simpan Script</button>
- </div>
- <div class="card"><h3>Daftar Script</h3><div id="scriptList"></div></div>
+<h2>Welcome to Animora Studio!</h2>
+<p>Organize your animation projects in one place.</p>
+<div class="grid">
+<div class="card"><div class="stat" id="countCharacters">0</div>Characters</div>
+<div class="card"><div class="stat" id="countScripts">0</div>Scripts</div>
+<div class="card"><div class="stat" id="countEpisodes">0</div>Episodes</div>
+<div class="card"><div class="stat" id="countIdeas">0</div>Ideas</div>
+</div>
+<div class="card">
+<h3>Getting Started</h3>
+<p>Start by adding your characters, writing scripts, and planning episodes.</p>
+</div>
 </section>
 
 <section id="characters" class="page">
- <h2>👤 Character Manager</h2>
- <div class="card">
-  <label>Nama karakter</label>
-  <input id="characterTitle" placeholder="Nama karakter...">
-  <label>Deskripsi karakter</label>
-  <textarea id="characterBody" placeholder="Sifat, latar belakang, peran..."></textarea>
-  <button class="action" onclick="addItem('characters','characterTitle','characterBody')">+ Tambah Karakter</button>
- </div>
- <div class="card"><h3>Daftar Karakter</h3><div id="characterList"></div></div>
+<h2>Character Management</h2>
+<div class="card">
+<label>Character Name</label>
+<input id="characterName" placeholder="Enter character name">
+<label>Description</label>
+<textarea id="characterDescription" placeholder="Character details..."></textarea>
+<button class="action" onclick="addItem('characters','characterName','characterDescription')">+ Add Character</button>
+</div>
+<div id="charactersList"></div>
+</section>
+
+<section id="scripts" class="page">
+<h2>Animation Scripts</h2>
+<div class="card">
+<label>Script Title</label>
+<input id="scriptName" placeholder="Enter script title">
+<label>Script Content</label>
+<textarea id="scriptDescription" placeholder="Write your animation script..."></textarea>
+<button class="action" onclick="addItem('scripts','scriptName','scriptDescription')">+ Save Script</button>
+</div>
+<div id="scriptsList"></div>
 </section>
 
 <section id="episodes" class="page">
- <h2>🎬 Episode Planner</h2>
- <div class="card">
-  <label>Judul episode</label>
-  <input id="episodeTitle" placeholder="Episode 01...">
-  <label>Ringkasan episode</label>
-  <textarea id="episodeBody" placeholder="Ceritakan isi episode..."></textarea>
-  <button class="action" onclick="addItem('episodes','episodeTitle','episodeBody')">+ Tambah Episode</button>
- </div>
- <div class="card"><h3>Daftar Episode</h3><div id="episodeList"></div></div>
-</section>
-
-<section id="notes" class="page">
- <h2>📚 Story Development Notes</h2>
- <div class="card">
-  <label>Judul catatan</label>
-  <input id="noteTitle" placeholder="Judul catatan...">
-  <label>Isi catatan</label>
-  <textarea id="noteBody" placeholder="Tulis perkembangan ceritamu..."></textarea>
-  <button class="action" onclick="addItem('notes','noteTitle','noteBody')">+ Simpan Catatan</button>
- </div>
- <div class="card"><h3>Catatan Cerita</h3><div id="noteList"></div></div>
+<h2>Episode Planning</h2>
+<div class="card">
+<label>Episode Title</label>
+<input id="episodeName" placeholder="Enter episode title">
+<label>Episode Description</label>
+<textarea id="episodeDescription" placeholder="Describe the episode..."></textarea>
+<button class="action" onclick="addItem('episodes','episodeName','episodeDescription')">+ Add Episode</button>
+</div>
+<div id="episodesList"></div>
 </section>
 
 <section id="ideas" class="page">
- <h2>💡 Creative Ideas</h2>
- <div class="card">
-  <label>Ide baru</label>
-  <input id="ideaTitle" placeholder="Nama ide...">
-  <label>Detail ide</label>
-  <textarea id="ideaBody" placeholder="Kembangkan idemu..."></textarea>
-  <button class="action" onclick="addItem('ideas','ideaTitle','ideaBody')">+ Simpan Ide</button>
- </div>
- <div class="card"><h3>Kumpulan Ide</h3><div id="ideaList"></div></div>
+<h2>Creative Ideas</h2>
+<div class="card">
+<label>Idea Title</label>
+<input id="ideaName" placeholder="Enter idea title">
+<label>Idea Notes</label>
+<textarea id="ideaDescription" placeholder="Write your creative idea..."></textarea>
+<button class="action" onclick="addItem('ideas','ideaName','ideaDescription')">+ Save Idea</button>
+</div>
+<div id="ideasList"></div>
 </section>
+<footer>Animora Studio · Create Something Amazing</footer>
 </main>
 </div>
 
 <script>
-const types=['scripts','characters','episodes','notes','ideas'];
+const keys=['characters','scripts','episodes','ideas'];
 let data={};
 
-function load(){
- types.forEach(type=>{
-  try{
-   data[type]=JSON.parse(localStorage.getItem('animora_'+type))||[];
-  }catch(e){data[type]=[]}
+function loadData(){
+ keys.forEach(k=>{
+  try{data[k]=JSON.parse(localStorage.getItem('animora_'+k))||[]}
+  catch(e){data[k]=[]}
  });
  render();
 }
 
-function save(){
- types.forEach(type=>{
-  localStorage.setItem('animora_'+type,JSON.stringify(data[type]));
- });
+function saveData(){
+ keys.forEach(k=>localStorage.setItem('animora_'+k,JSON.stringify(data[k])));
  render();
 }
 
 function showPage(id,button){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
  document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
  button.classList.add('active');
 }
 
-function addItem(type,titleId,bodyId){
- const title=document.getElementById(titleId).value.trim();
- const body=document.getElementById(bodyId).value.trim();
- if(!title){alert('Masukkan judul terlebih dahulu!');return}
- data[type].push({title,body,date:new Date().toLocaleDateString('id-ID')});
- document.getElementById(titleId).value='';
- document.getElementById(bodyId).value='';
- save();
- alert('Berhasil disimpan!');
+function addItem(type,nameId,descriptionId){
+ const name=document.getElementById(nameId).value.trim();
+ const description=document.getElementById(descriptionId).value.trim();
+ if(!name){alert('Please enter a title or name.');return}
+ data[type].push({id:Date.now(),name,description});
+ document.getElementById(nameId).value='';
+ document.getElementById(descriptionId).value='';
+ saveData();
 }
 
-function removeItem(type,index){
- if(confirm('Hapus item ini?')){
-  data[type].splice(index,1);
-  save();
- }
+function removeItem(type,id){
+ if(!confirm('Delete this item?'))return;
+ data[type]=data[type].filter(item=>item.id!==id);
+ saveData();
 }
 
 function render(){
- types.forEach(type=>{
-  const list=document.getElementById(type.slice(0,-1)+'List')||
-    document.getElementById(type+'List');
-  if(!list)return;
-  list.innerHTML='';
-  data[type].forEach((item,index)=>{
-   const div=document.createElement('div');
-   div.className='item';
-   const title=document.createElement('strong');
-   title.textContent=item.title;
-   const body=document.createElement('p');
-   body.textContent=item.body;
-   const date=document.createElement('small');
-   date.className='muted';
-   date.textContent=item.date;
-   const del=document.createElement('button');
-   del.className='action delete';
-   del.textContent='Hapus';
-   del.onclick=()=>removeItem(type,index);
-   div.append(title,body,date,document.createElement('br'),del);
-   list.appendChild(div);
-  });
-  const counter=document.getElementById(
-   type==='scripts'?'scriptCount':
-   type==='characters'?'characterCount':
-   type==='episodes'?'episodeCount':'ideaCount'
-  );
-  if(counter)counter.textContent=data[type].length;
+ keys.forEach(type=>{
+  document.getElementById(type+'List').innerHTML=
+   data[type].length ? data[type].map(item=>`
+   <div class="item">
+   <strong>${escapeHTML(item.name)}</strong>
+   <p>${escapeHTML(item.description)}</p>
+   <button class="action delete" onclick="removeItem('${type}',${item.id})">Delete</button>
+   </div>`).join('') :
+   '<div class="empty">No items yet. Add your first one!</div>';
+  document.getElementById('count'+type[0].toUpperCase()+type.slice(1)).textContent=data[type].length;
  });
 }
 
-load();
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ })[c]);
+}
+
+loadData();
 </script>
 </body>
 </html>

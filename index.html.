@@ -1,119 +1,230 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Animora Studio</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#10131c;color:#f5f5f5;font-family:Arial,sans-serif}
-header{padding:24px 18px;background:#191e2b;border-bottom:1px solid #30394b}
-header h1{margin:0;color:#8db5ff}
-header p{color:#aab3c5;font-size:13px}
-nav{display:flex;gap:8px;padding:12px;overflow:auto}
-button{border:0;border-radius:8px;padding:11px 14px;background:#293449;color:white;cursor:pointer}
-button.active,.primary{background:#527de5}
-main{padding:14px;max-width:750px;margin:auto}
-.panel{background:#1a2030;padding:17px;border-radius:12px;margin-bottom:14px}
-h2{font-size:19px}
-input,textarea{width:100%;padding:12px;margin:7px 0 13px;background:#101522;color:white;border:1px solid #39445b;border-radius:8px;font:inherit}
-textarea{min-height:160px;resize:vertical}
-.item{background:#242d40;padding:13px;border-radius:9px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.item small{color:#aab3c5}
-.danger{background:#873c48;margin-left:5px}
-.muted{color:#aab3c5;font-size:13px}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#0b0b13;--panel:#141421;--panel2:#1b1b2b;
+--text:#f4f2ff;--muted:#9693ad;
+--purple:#9875ff;--blue:#647bff;--border:#29283b;
+}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:235px;background:#10101a;border-right:1px solid var(--border);padding:25px 16px;flex-shrink:0}
+.logo{font-size:21px;font-weight:850;margin:5px 8px 35px}
+.logo span{color:var(--purple)}
+.nav-title{font-size:10px;color:var(--muted);letter-spacing:2px;margin:22px 10px 10px}
+.nav{display:block;width:100%;border:0;background:transparent;color:var(--muted);padding:12px;border-radius:9px;text-align:left;margin:4px 0;font-size:13px}
+.nav.active,.nav:hover{background:#29213f;color:white}
+.main{flex:1;min-width:0;padding:30px;max-width:1250px;margin:auto;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:30px}
+.top h1{font-size:25px}
+.top p{font-size:12px;color:var(--muted);margin-top:5px}
+.avatar{background:linear-gradient(135deg,var(--purple),var(--blue));width:39px;height:39px;border-radius:12px;display:grid;place-items:center;font-weight:bold}
+.welcome{padding:27px;border:1px solid #3a3058;border-radius:17px;background:linear-gradient(120deg,#251b40,#17182c 65%,#14233a);margin-bottom:24px}
+.welcome small{color:#c0aaff}
+.welcome h2{font-size:25px;margin:10px 0}
+.welcome p{font-size:13px;color:#c3bdd6;line-height:1.6}
+.btn{background:var(--purple);color:white;border:0;border-radius:9px;padding:11px 16px;font-weight:650;font-size:12px}
+.btn:hover{filter:brightness(1.13)}
+.btn.secondary{background:var(--panel2);border:1px solid var(--border)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 0 14px;gap:10px}
+.section-head h2{font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:17px;min-width:0}
+.stat{font-size:25px;font-weight:750;margin:12px 0 4px}
+.muted{font-size:11px;color:var(--muted)}
+.card-icon{font-size:20px}
+.project-card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:17px}
+.project-card h3{font-size:14px;margin:12px 0 7px}
+.project-card p{font-size:11px;color:var(--muted);line-height:1.5}
+.tag{display:inline-block;color:#c4aaff;background:#30244b;padding:5px 9px;border-radius:6px;font-size:10px}
+.progress{height:5px;background:#29273a;border-radius:9px;margin-top:15px;overflow:hidden}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--blue))}
+.page{display:none}
+.page.active{display:block}
+.field{width:100%;background:#0e0e18;color:white;border:1px solid var(--border);padding:12px;border-radius:9px;margin:7px 0 14px;outline:none}
+.field:focus{border-color:var(--purple)}
+textarea.field{min-height:130px;resize:vertical}
+label{font-size:12px;color:#c7c3d8}
+.list{display:grid;gap:10px;margin-top:15px}
+.item{background:var(--panel);border:1px solid var(--border);padding:15px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item strong{font-size:13px}
+.item p{font-size:11px;color:var(--muted);margin-top:5px;white-space:pre-wrap}
+.delete{background:#38202d;color:#ff9eae;border:0;border-radius:7px;padding:7px 10px;font-size:11px}
+.empty{padding:30px;text-align:center;color:var(--muted);font-size:13px;background:var(--panel);border-radius:12px}
+.mobile-head{display:none}
+@media(max-width:700px){
+ .app{display:block}
+ .sidebar{width:100%;height:auto;padding:12px;position:sticky;top:0;z-index:5;border-right:0;border-bottom:1px solid var(--border)}
+ .logo{margin:4px 8px 10px}
+ .nav-title{display:none}
+ .navs{display:flex;overflow-x:auto;gap:5px}
+ .nav{white-space:nowrap;width:auto;padding:9px 11px;font-size:11px}
+ .main{padding:20px 15px 35px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .welcome h2{font-size:21px}
+ .top h1{font-size:21px}
+}
 </style>
 </head>
 <body>
-<header>
-<h1>✦ Animora Studio</h1>
-<p>Creative workspace untuk cerita animasi Putra.</p>
+<div class="app">
+<aside class="sidebar">
+ <div class="logo">✦ Animora<span> Studio</span></div>
+ <div class="nav-title">WORKSPACE</div>
+ <div class="navs">
+  <button class="nav active" data-page="home">⌂ Dashboard</button>
+  <button class="nav" data-page="projects">▣ Projects</button>
+  <button class="nav" data-page="characters">♙ Characters</button>
+  <button class="nav" data-page="scripts">✎ Script Writer</button>
+  <button class="nav" data-page="storyboard">▤ Storyboard</button>
+  <button class="nav" data-page="ideas">✧ Idea Board</button>
+ </div>
+</aside>
+
+<main class="main">
+<header class="top">
+ <div><h1 id="pageTitle">Dashboard</h1><p>Your creative animation workspace</p></div>
+ <div class="avatar">A</div>
 </header>
-<nav>
-<button class="active" onclick="show('scripts',this)">Naskah</button>
-<button onclick="show('characters',this)">Karakter</button>
-<button onclick="show('episodes',this)">Episode</button>
-</nav>
-<main>
-<section id="scripts" class="panel">
-<h2>✍️ Naskah animasi</h2>
-<input id="scriptTitle" placeholder="Judul naskah">
-<textarea id="scriptBody" placeholder="Tulis cerita atau dialog animasi di sini..."></textarea>
-<button class="primary" onclick="save('scripts','scriptTitle','scriptBody')">Simpan naskah</button>
-<div id="scriptsList"></div>
+
+<section class="page active" id="home">
+ <div class="welcome">
+  <small>✦ YOUR CREATIVE SPACE</small>
+  <h2>Welcome to Animora Studio.</h2>
+  <p>Turn your imagination into stories. Organize your projects, characters, scripts, and creative ideas in one place.</p>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="card-icon">🎬</div><div class="stat" id="projectCount">0</div><div class="muted">Total Projects</div></div>
+  <div class="card"><div class="card-icon">🎭</div><div class="stat" id="characterCount">0</div><div class="muted">Characters</div></div>
+  <div class="card"><div class="card-icon">💡</div><div class="stat" id="ideaCount">0</div><div class="muted">Creative Ideas</div></div>
+ </div>
+ <div class="section-head"><h2>Recent Projects</h2><button class="btn secondary" onclick="showPage('projects')">View all →</button></div>
+ <div class="grid" id="recentProjects"></div>
+ <div class="section-head"><h2>Creative Reminder</h2></div>
+ <div class="card"><p style="font-size:13px;line-height:1.8">✨ Every great animation starts with a small idea. Keep creating, keep exploring, and let your imagination grow.</p></div>
 </section>
-<section id="characters" class="panel" hidden>
-<h2>👤 Data karakter</h2>
-<input id="characterTitle" placeholder="Nama karakter">
-<textarea id="characterBody" placeholder="Deskripsi, sifat, dan ciri khas karakter..."></textarea>
-<button class="primary" onclick="save('characters','characterTitle','characterBody')">Simpan karakter</button>
-<div id="charactersList"></div>
+
+<section class="page" id="projects">
+ <div class="section-head"><h2>Your Projects</h2></div>
+ <div class="card">
+  <label>Project name</label><input class="field" id="projectName" placeholder="Example: The Lost Kingdom">
+  <label>Description</label><textarea class="field" id="projectDesc" placeholder="Describe your animation project..."></textarea>
+  <button class="btn" onclick="addItem('projects','projectName','projectDesc')">＋ Create Project</button>
+ </div>
+ <div class="list" id="projectList"></div>
 </section>
-<section id="episodes" class="panel" hidden>
-<h2>🎬 Daftar episode</h2>
-<input id="episodeTitle" placeholder="Judul episode">
-<textarea id="episodeBody" placeholder="Ringkasan cerita episode..."></textarea>
-<button class="primary" onclick="save('episodes','episodeTitle','episodeBody')">Simpan episode</button>
-<div id="episodesList"></div>
+
+<section class="page" id="characters">
+ <div class="section-head"><h2>Character Studio</h2></div>
+ <div class="card">
+  <label>Character name</label><input class="field" id="characterName" placeholder="Character name">
+  <label>Character description</label><textarea class="field" id="characterDesc" placeholder="Personality, background, role..."></textarea>
+  <button class="btn" onclick="addItem('characters','characterName','characterDesc')">＋ Add Character</button>
+ </div>
+ <div class="list" id="characterList"></div>
 </section>
-<p class="muted">Data disimpan di browser perangkat ini. Ekspor salinan secara berkala agar tidak hilang.</p>
-<button onclick="backup()">Unduh cadangan data</button>
+
+<section class="page" id="scripts">
+ <div class="section-head"><h2>Script Writer</h2></div>
+ <div class="card">
+  <label>Script title</label><input class="field" id="scriptName" placeholder="Episode 01 - The Beginning">
+  <label>Script content</label><textarea class="field" id="scriptDesc" placeholder="Scene 1: ...&#10;Character: Dialogue..."></textarea>
+  <button class="btn" onclick="addItem('scripts','scriptName','scriptDesc')">＋ Save Script</button>
+ </div>
+ <div class="list" id="scriptList"></div>
+</section>
+
+<section class="page" id="storyboard">
+ <div class="section-head"><h2>Storyboard Planner</h2></div>
+ <div class="card">
+  <label>Scene title</label><input class="field" id="sceneName" placeholder="Scene 01 - Opening">
+  <label>Scene description</label><textarea class="field" id="sceneDesc" placeholder="Describe what happens in this scene..."></textarea>
+  <button class="btn" onclick="addItem('storyboard','sceneName','sceneDesc')">＋ Add Scene</button>
+ </div>
+ <div class="list" id="storyboardList"></div>
+</section>
+
+<section class="page" id="ideas">
+ <div class="section-head"><h2>Idea Board</h2></div>
+ <div class="card">
+  <label>Idea title</label><input class="field" id="ideaName" placeholder="A new adventure...">
+  <label>Your idea</label><textarea class="field" id="ideaDesc" placeholder="Write down your creative idea..."></textarea>
+  <button class="btn" onclick="addItem('ideas','ideaName','ideaDesc')">＋ Save Idea</button>
+ </div>
+ <div class="list" id="ideaList"></div>
+</section>
 </main>
+</div>
+
 <script>
-const keys=['scripts','characters','episodes'];
-let data={scripts:[],characters:[],episodes:[]};
-try{
-keys.forEach(k=>data[k]=JSON.parse(localStorage.getItem('animora_'+k)||'[]'));
-}catch(e){alert('Data tidak dapat dibaca.');}
-function persist(k){localStorage.setItem('animora_'+k,JSON.stringify(data[k]));}
-function show(id,btn){
-document.querySelectorAll('main section').forEach(s=>s.hidden=true);
-document.getElementById(id).hidden=false;
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-}
-function save(k,titleId,bodyId){
-let title=document.getElementById(titleId).value.trim();
-let body=document.getElementById(bodyId).value.trim();
-if(!title||!body){alert('Isi judul dan konten terlebih dahulu.');return;}
-data[k].push({title,body,date:new Date().toLocaleString('id-ID')});
-persist(k);render(k);
-document.getElementById(titleId).value='';
-document.getElementById(bodyId).value='';
-alert('Berhasil disimpan!');
-}
-function render(k){
-let el=document.getElementById(k+'List');
-el.innerHTML='';
-data[k].forEach((item,i)=>{
-let div=document.createElement('div');
-div.className='item';
-let title=document.createElement('strong');
-title.textContent=item.title;
-let body=document.createElement('p');
-body.textContent=item.body;
-let small=document.createElement('small');
-small.textContent=item.date||'';
-let del=document.createElement('button');
-del.className='danger';
-del.textContent='Hapus';
-del.onclick=()=>{
-if(confirm('Hapus item ini?')){
-data[k].splice(i,1);persist(k);render(k);
-}};
-div.append(title,body,small,document.createElement('br'),del);
-el.appendChild(div);
+const keys=['projects','characters','scripts','storyboard','ideas'];
+let data={};
+keys.forEach(k=>{
+ try{data[k]=JSON.parse(localStorage.getItem('animora_'+k))||[]}
+ catch(e){data[k]=[]}
 });
+
+function save(){
+ keys.forEach(k=>localStorage.setItem('animora_'+k,JSON.stringify(data[k])));
+ render();
 }
-function backup(){
-let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-let url=URL.createObjectURL(blob);
-let a=document.createElement('a');
-a.href=url;a.download='animora-backup.json';a.click();
-URL.revokeObjectURL(url);
+function showPage(page){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(page).classList.add('active');
+ document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===page));
+ const names={home:'Dashboard',projects:'Projects',characters:'Characters',scripts:'Script Writer',storyboard:'Storyboard',ideas:'Idea Board'};
+ document.getElementById('pageTitle').textContent=names[page];
 }
-keys.forEach(render);
+document.querySelectorAll('.nav').forEach(n=>n.addEventListener('click',()=>showPage(n.dataset.page)));
+
+function addItem(type,nameId,descId){
+ const name=document.getElementById(nameId).value.trim();
+ const desc=document.getElementById(descId).value.trim();
+ if(!name){alert('Please enter a title first!');return}
+ data[type].unshift({id:Date.now(),name,desc});
+ document.getElementById(nameId).value='';
+ document.getElementById(descId).value='';
+ save();
+}
+function removeItem(type,id){
+ if(!confirm('Delete this item?'))return;
+ data[type]=data[type].filter(x=>x.id!==id);
+ save();
+}
+function renderList(type){
+ const el=document.getElementById(type+'List');
+ if(!data[type].length){el.innerHTML='<div class="empty">Nothing here yet. Create your first item! ✨</div>';return}
+ el.innerHTML=data[type].map(x=>`
+ <div class="item">
+ <div><strong>${escapeHTML(x.name)}</strong><p>${escapeHTML(x.desc)}</p></div>
+ <button class="delete" onclick="removeItem('${type}',${x.id})">Delete</button>
+ </div>`).join('');
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function render(){
+ keys.forEach(renderList);
+ document.getElementById('projectCount').textContent=data.projects.length;
+ document.getElementById('characterCount').textContent=data.characters.length;
+ document.getElementById('ideaCount').textContent=data.ideas.length;
+ const recent=document.getElementById('recentProjects');
+ recent.innerHTML=data.projects.slice(0,3).map(p=>`
+ <div class="project-card">
+ <span class="tag">ANIMATION</span>
+ <h3>${escapeHTML(p.name)}</h3>
+ <p>${escapeHTML(p.desc||'No description yet.')}</p>
+ <div class="progress"><span style="width:25%"></span></div>
+ </div>`).join('')||'<div class="empty" style="grid-column:1/-1">Your projects will appear here. Start creating! ✨</div>';
+}
+render();
 </script>
 </body>
 </html>
